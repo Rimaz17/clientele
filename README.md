@@ -127,6 +127,10 @@ VITE_CHOREO_CLIENT_ID=your-client-id
 
 **3. Try it.** Open **http://clientele.localhost:5173**, click **Sign in with Choreo** and sign in with the Choreo user's username and password. You land on the customer list as the Clientele account with that email, as an admin if the user has the `clientele-admin` role.
 
+| 1. Clientele's sign-in page | 2. Choreo's hosted sign-in page | 3. Back in Clientele as the admin |
+|---|---|---|
+| ![Clientele sign-in page with the Sign in with Choreo button under the password form](docs/screenshots/sign-in-with-choreo.png) | ![The Choreo Identity & Access Management sign-in page asking for a username and password](docs/screenshots/choreo-hosted-sign-in.png) | ![Clientele customer list signed in as admin@clientele.dev with the Admin role](docs/screenshots/signed-in-with-choreo.png) |
+
 How it works:
 
 1. React sends the browser to Choreo with a PKCE code challenge, using Choreo's [`@thunderid/browser`](https://www.npmjs.com/package/@thunderid/browser) SDK. The SDK loads only when someone clicks the button.
