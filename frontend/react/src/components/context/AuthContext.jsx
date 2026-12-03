@@ -3,7 +3,10 @@ import {
     useContext,
     useState
 } from "react";
-import {login as performLogin} from "../../services/client.js";
+import {
+    login as performLogin,
+    signInWithChoreo
+} from "../../services/client.js";
 import jwtDecode from "jwt-decode";
 
 const AuthContext = createContext({});
@@ -56,6 +59,14 @@ const AuthProvider = ({ children }) => {
         })
     }
 
+    // The Choreo access token is exchanged for a Clientele token, which is
+    // then used exactly like one from the password login.
+    const loginWithChoreo = async (choreoAccessToken) => {
+        const res = await signInWithChoreo(choreoAccessToken);
+        storeToken(res.headers["authorization"]);
+        return res;
+    }
+
     const logOut = () => {
         localStorage.removeItem(TOKEN_KEY)
         setCustomer(null)
@@ -87,6 +98,7 @@ const AuthProvider = ({ children }) => {
             isAdmin,
             isCurrentCustomer,
             login,
+            loginWithChoreo,
             logOut,
             isCustomerAuthenticated,
             setCustomerFromToken,

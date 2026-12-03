@@ -50,6 +50,14 @@ export const login = async (usernameAndPassword) =>
         usernameAndPassword
     )
 
+// Exchanges a Choreo access token for a Clientele token, returned like a
+// password login: in the Authorization header and in the body.
+export const signInWithChoreo = async (accessToken) =>
+    axios.post(
+        `${import.meta.env.VITE_API_BASE_URL}/api/v1/auth/choreo`,
+        { accessToken }
+    )
+
 export const uploadCustomerProfilePicture = async (id, formData) =>
     axios.post(
         `${import.meta.env.VITE_API_BASE_URL}/api/v1/customers/${id}/profile-image`,
