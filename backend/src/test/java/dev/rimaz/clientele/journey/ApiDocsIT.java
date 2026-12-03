@@ -36,6 +36,7 @@ class ApiDocsIT {
             "post   | /api/v1/customers/{customerId}/profile-image   | 200 400 403 404 413",
             "get    | /api/v1/customers/{customerId}/profile-image   | 200 400 404",
             "post   | /api/v1/auth/login                             | 200 400 401",
+            "post   | /api/v1/auth/choreo                          | 200 400 401 404",
             "get    | /ping                                          | 200",
             "get    | /api/v1/customers/stats                        | 200 403"
     })
@@ -104,7 +105,7 @@ class ApiDocsIT {
                 checked.add(name);
             });
         });
-        assertThat(checked).hasSize(10);
+        assertThat(checked).hasSize(11);
     }
 
     @Test
@@ -169,6 +170,7 @@ class ApiDocsIT {
                 .isOk()
                 .expectBody()
                 .jsonPath("$.paths['/api/v1/auth/login'].post.security").value(hasSize(0))
+                .jsonPath("$.paths['/api/v1/auth/choreo'].post.security").value(hasSize(0))
                 .jsonPath("$.paths['/api/v1/customers'].post.security").value(hasSize(0))
                 .jsonPath("$.paths['/api/v1/customers/{customerId}/profile-image'].get.security").value(hasSize(0))
                 .jsonPath("$.paths['/ping'].get.security").value(hasSize(0))

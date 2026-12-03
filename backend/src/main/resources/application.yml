@@ -14,6 +14,15 @@ clientele:
     # from the CLIENTELE_JWT_SECRET environment variable everywhere else.
     issuer: clientele
     expiration: 15d
+  choreo:
+    # "Sign in with Choreo" (Choreo Identity & Access Management) stays off
+    # until both values are set. They come from the Choreo console and are not
+    # secrets. See the README.
+    # The environment's data plane URL, which is also the token issuer.
+    issuer: ${CLIENTELE_CHOREO_ISSUER:}
+    client-id: ${CLIENTELE_CHOREO_CLIENT_ID:}
+    # Users with this Choreo role become admins in Clientele.
+    admin-role: ${CLIENTELE_CHOREO_ADMIN_ROLE:clientele-admin}
 
 cors:
   allowed-origins: "*"

@@ -4,6 +4,8 @@ import Customer from './Customer.jsx'
 import {Center, ChakraProvider, Spinner} from '@chakra-ui/react'
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Login from "./components/login/Login.jsx";
+import ChoreoCallback from "./components/login/ChoreoCallback.jsx";
+import {CHOREO_CALLBACK_PATH} from "./services/choreo.js";
 import Signup from "./components/signup/Signup";
 import AuthProvider from "./components/context/AuthContext.jsx";
 import ProtectedRoute from "./components/shared/ProtectedRoute.jsx";
@@ -28,6 +30,10 @@ const router = createBrowserRouter([
     {
         path: "/signup",
         element: <Signup />
+    },
+    {
+        path: CHOREO_CALLBACK_PATH,
+        element: <ChoreoCallback />
     },
     {
         path: "dashboard",

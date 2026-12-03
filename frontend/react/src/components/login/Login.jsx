@@ -1,5 +1,8 @@
 import {
+    AbsoluteCenter,
+    Box,
     Button,
+    Divider,
     Link,
     Stack,
 } from '@chakra-ui/react';
@@ -10,8 +13,9 @@ import {useAuth} from "../context/AuthContext.jsx";
 import {errorNotification} from "../../services/notification.js";
 import {getApiErrorMessage} from "../../services/apiErrors.js";
 import {useNavigate} from "react-router-dom";
-import {useEffect} from "react";
+import {useEffect, useState} from "react";
 import AuthLayout from "../shared/AuthLayout.jsx";
+import {isChoreoEnabled, redirectToChoreo} from "../../services/choreo.js";
 
 const LoginForm = () => {
     const { login } = useAuth();
@@ -77,6 +81,41 @@ const LoginForm = () => {
     )
 }
 
+// Shown only when the Choreo settings are present (see services/choreo.js).
+// The page leaves for Choreo, so the button stays busy until it does.
+const ChoreoSignIn = () => {
+    const [isRedirecting, setRedirecting] = useState(false);
+
+    const signIn = () => {
+        setRedirecting(true);
+        redirectToChoreo().catch(err => {
+            setRedirecting(false);
+            errorNotification(
+                "Could not reach Choreo",
+                err?.message ?? "Please try again."
+            )
+        })
+    }
+
+    return (
+        <Stack spacing={4}>
+            <Box position="relative" py={2}>
+                <Divider />
+                <AbsoluteCenter bg="white" px={3} color="gray.600" fontSize="sm">
+                    or
+                </AbsoluteCenter>
+            </Box>
+            <Button
+                variant="outline"
+                onClick={signIn}
+                isLoading={isRedirecting}
+                loadingText="Opening Choreo">
+                Sign in with Choreo
+            </Button>
+        </Stack>
+    )
+}
+
 const Login = () => {
 
     const { customer } = useAuth();
@@ -97,6 +136,7 @@ const Login = () => {
                 </Link>
             }>
             <LoginForm/>
+            {isChoreoEnabled() && <ChoreoSignIn/>}
         </AuthLayout>
     );
 }

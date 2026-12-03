@@ -68,6 +68,30 @@ sequenceDiagram
 
 Tokens are signed with HS256 using the secret in `clientele.jwt.secret` and carry the configured issuer and expiry (`JwtProperties`). The `dev` profile, active by default, supplies a development-only secret; every other environment sets `CLIENTELE_JWT_SECRET` or the API does not start. An invalid, expired or foreign token leaves the request unauthenticated, so protected endpoints answer 403.
 
+### Sign in with Choreo
+
+When the Choreo settings are present, the React app can also sign users in through Choreo Identity & Access Management. The API trades a verified Choreo access token for its own JWT, so everything after sign-in is the same as above.
+
+```mermaid
+sequenceDiagram
+    participant UI as React
+    participant CH as Choreo (data plane)
+    participant API as Spring Boot API
+    participant DB as PostgreSQL
+
+    UI->>CH: /oauth2/authorize (code challenge, PKCE)
+    CH-->>UI: redirect to /auth/choreo/callback with a code
+    UI->>CH: /oauth2/token (code, code verifier)
+    CH-->>UI: access token (JWT)
+    UI->>API: POST /api/v1/auth/choreo (access token)
+    API->>CH: GET /oauth2/jwks (first time, then cached)
+    API->>API: check signature, issuer, audience, expiry
+    API->>DB: load customer by email, save role from the roles claim
+    API-->>UI: 200, Clientele JWT in the Authorization header
+```
+
+`ChoreoTokenVerifier` uses Spring Security's `NimbusJwtDecoder` with the environment's JWKS URI, accepts RS256 and ES256 signatures, and accepts the `at+jwt` token type from RFC 9068 as well as plain `JWT`. An invalid token is answered with 401, an email without an account with 404. See [ADR 0008](adr/0008-sign-in-with-choreo.md).
+
 ## Authorization
 
 Every account has a role, `USER` or `ADMIN`, stored in the `customer.role` column and exposed as the `ROLE_USER` or `ROLE_ADMIN` authority and in the JWT `scopes` claim.
