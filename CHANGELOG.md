@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Sign in with Choreo. The React sign-in page offers **Sign in with Choreo** (Choreo Identity & Access Management, Authorization Code flow with PKCE through the `@thunderid/browser` SDK), and the new `POST /api/v1/auth/choreo` endpoint exchanges a verified Choreo access token for a Clientele token. The account is found by email and never created, and the Choreo role `clientele-admin` (configurable) makes the user an admin. The feature is off until `CLIENTELE_CHOREO_ISSUER` and `CLIENTELE_CHOREO_CLIENT_ID` (and the matching `VITE_` variables) are set.
+
 ## [1.0.0] - 2026-11-02
 
 ### Added
